@@ -1,143 +1,86 @@
 import Link from "next/link"
-import Image from "next/image"
-import { ArrowRight, Target, Zap, Users, BarChart3 } from "lucide-react"
+import { ArrowRight, CheckCircle } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { MarketingNav } from "@/components/marketing/MarketingNav"
 
 export default function SolutionsPage() {
+  const solutions = [
+    {
+      title: "Lead Capture",
+      description: "Capture high-quality leads with engaging prize draws",
+      href: "/solutions/lead-capture",
+      benefits: ["85% email capture rate", "Qualified leads", "GDPR compliant"],
+    },
+    {
+      title: "Launch Campaigns",
+      description: "Launch marketing campaigns that drive engagement",
+      href: "/solutions/launch-campaigns",
+      benefits: ["Quick setup", "Customizable", "Analytics included"],
+    },
+    {
+      title: "Popups & Widgets",
+      description: "Add conversion-optimized popups and widgets to your site",
+      href: "/solutions/popups-widgets",
+      benefits: ["Easy integration", "Mobile responsive", "Exit intent"],
+    },
+    {
+      title: "Reactivate List",
+      description: "Re-engage dormant subscribers with exciting prizes",
+      href: "/solutions/reactivate-list",
+      benefits: ["15% open rate boost", "List cleaning", "Targeted campaigns"],
+    },
+  ]
+
   return (
-    <div className="bg-white">
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-blue-50 to-indigo-100 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-              Solutions that turn traffic into growth
-            </h1>
-            <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-              Plug‑and‑play prize draws that capture emails, grow lists, and re‑engage customers.
-            </p>
-            <div className="flex justify-center mb-12">
-              <Image
-                src="/placeholder.svg?height=300&width=400"
-                alt="Solutions illustration"
-                width={400}
-                height={300}
-                className="max-w-full h-auto"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+    <div className="min-h-screen bg-white">
+      <MarketingNav />
 
-      {/* Solutions Grid */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
-            {/* Lead Capture */}
-            <div className="bg-white p-8 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow">
-              <div className="flex items-center mb-4">
-                <Target className="h-8 w-8 text-blue-600 mr-3" />
-                <h3 className="text-xl font-semibold text-gray-900">Lead Capture</h3>
-              </div>
-              <p className="text-gray-600 mb-6">
-                Turn anonymous website visitors into qualified leads with engaging prize draws.
-              </p>
-              <Link
-                href="/solutions/lead-capture"
-                className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium"
-              >
-                Learn more <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </div>
-
-            {/* Launch Campaigns */}
-            <div className="bg-white p-8 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow">
-              <div className="flex items-center mb-4">
-                <Zap className="h-8 w-8 text-blue-600 mr-3" />
-                <h3 className="text-xl font-semibold text-gray-900">Launch & Promo Campaigns</h3>
-              </div>
-              <p className="text-gray-600 mb-6">
-                Create buzz around product launches and promotions with viral giveaways.
-              </p>
-              <Link
-                href="/solutions/launch-campaigns"
-                className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium"
-              >
-                Learn more <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </div>
-
-            {/* List Reactivation */}
-            <div className="bg-white p-8 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow">
-              <div className="flex items-center mb-4">
-                <Users className="h-8 w-8 text-blue-600 mr-3" />
-                <h3 className="text-xl font-semibold text-gray-900">List Reactivation & Win‑back</h3>
-              </div>
-              <p className="text-gray-600 mb-6">
-                Re-engage dormant subscribers and win back lost customers with targeted campaigns.
-              </p>
-              <Link
-                href="/solutions/reactivate-list"
-                className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium"
-              >
-                Learn more <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </div>
-
-            {/* Popups & Widgets */}
-            <div className="bg-white p-8 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow">
-              <div className="flex items-center mb-4">
-                <BarChart3 className="h-8 w-8 text-blue-600 mr-3" />
-                <h3 className="text-xl font-semibold text-gray-900">On‑site Popups & Embeddable Widgets</h3>
-              </div>
-              <p className="text-gray-600 mb-6">
-                Seamlessly integrate prize draws into your website with customizable widgets.
-              </p>
-              <Link
-                href="/solutions/popups-widgets"
-                className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium"
-              >
-                Learn more <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="bg-gray-50 py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-3 gap-8 text-center">
-            <div>
-              <div className="text-4xl font-bold text-blue-600 mb-2">85%</div>
-              <div className="text-gray-600">Average email capture rate</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-blue-600 mb-2">3.2x</div>
-              <div className="text-gray-600">Increase in lead generation</div>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-blue-600 mb-2">24hrs</div>
-              <div className="text-gray-600">Average setup time</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20">
-        <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Ready to turn your traffic into growth?</h2>
-          <p className="text-xl text-gray-600 mb-8">
-            See how our solutions can transform your business in just 24 hours.
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <div className="text-center mb-16">
+          <h1 className="text-4xl sm:text-5xl font-black text-[#111827] mb-6">Solutions for Every Business</h1>
+          <p className="text-xl text-[#374151] max-w-3xl mx-auto">
+            Powerful tools to grow your business with prize-based marketing
           </p>
-          <Link
-            href="/signup/business"
-            className="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-md text-lg font-medium"
-          >
-            Get Started <ArrowRight className="ml-2 h-5 w-5" />
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8 mb-16">
+          {solutions.map((solution) => (
+            <Card key={solution.href} className="border-0 shadow-lg hover:shadow-xl transition-all duration-300">
+              <CardContent className="p-8">
+                <h3 className="text-2xl font-bold text-[#111827] mb-4">{solution.title}</h3>
+                <p className="text-[#374151] mb-6">{solution.description}</p>
+                <ul className="space-y-3 mb-6">
+                  {solution.benefits.map((benefit) => (
+                    <li key={benefit} className="flex items-center text-[#374151]">
+                      <CheckCircle className="w-5 h-5 text-[#FFAF40] mr-3" />
+                      {benefit}
+                    </li>
+                  ))}
+                </ul>
+                <Link href={solution.href}>
+                  <Button className="w-full bg-[#009FFD] hover:bg-[#007ACC]">
+                    Learn More
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        <div className="text-center">
+          <Link href="/register-interest">
+            <Button
+              size="lg"
+              className="bg-gradient-to-r from-[#FFAF40] to-[#FF9500] hover:from-[#FF9500] hover:to-[#FF8500] text-xl px-12 py-6 h-auto shadow-xl"
+            >
+              Get Started Today
+              <ArrowRight className="ml-3 h-6 w-6" />
+            </Button>
           </Link>
         </div>
-      </section>
+      </div>
     </div>
   )
 }

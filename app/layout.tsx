@@ -3,13 +3,13 @@ import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
 import { SessionProvider } from "@/components/session-provider"
-import { ConditionalSidebar } from "@/components/conditional-sidebar"
 
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Reward Labs",
-  description: "Representative portal for Reward Labs",
+  title: "Reward Labs - Turn Giveaways Into Growth",
+  description: "Branded prize draws that collect leads, reward customers, and get shared — all on autopilot.",
+  keywords: "giveaways, lead generation, prize draws, marketing, customer engagement",
     generator: 'v0.app'
 }
 
@@ -21,9 +21,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <SessionProvider>
-          <ConditionalSidebar>{children}</ConditionalSidebar>
-        </SessionProvider>
+        <SessionProvider>{children}</SessionProvider>
       </body>
     </html>
   )

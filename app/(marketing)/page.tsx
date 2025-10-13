@@ -11,7 +11,7 @@ export default function HomePage() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-                Turn website traffic into qualified leads.
+                Turn website traffic into qualified leads
               </h1>
               <p className="text-xl text-gray-600 mb-8">
                 Plug-and-play prize draws that capture emails, grow lists, and re-engage customers. Set up in minutes,

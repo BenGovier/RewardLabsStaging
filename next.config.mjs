@@ -6,12 +6,6 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  async rewrites() {
-    return [
-      // Temporarily redirect root to existing working page
-      { source: '/', destination: '/business/dashboard' },
-    ];
-  },
   experimental: {
     serverComponentsExternalPackages: ['mongodb'],
   },

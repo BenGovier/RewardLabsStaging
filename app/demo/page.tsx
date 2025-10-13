@@ -4,6 +4,7 @@ import React from "react"
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent } from "@/components/ui/card"
 import {
   BarChart3,
@@ -24,6 +25,7 @@ import {
   X,
   Upload,
   ImageIcon,
+  CheckCircle,
 } from "lucide-react"
 import { useRouter } from "next/navigation"
 
@@ -197,6 +199,17 @@ export default function DemoPage() {
   const [showWinner, setShowWinner] = useState(false)
   const [showConfetti, setShowConfetti] = useState(false)
 
+  // Form state for the consultation booking section
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    numberOfCustomers: "",
+    message: "",
+  })
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitSuccess, setSubmitSuccess] = useState(false)
+
   const router = useRouter()
 
   // Check if email was already collected
@@ -363,6 +376,53 @@ export default function DemoPage() {
         }, 5000)
       }, 1000)
     }, 2000)
+  }
+
+  // Handler for the consultation booking form
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setIsSubmitting(true)
+
+    try {
+      const response = await fetch("/api/website-leads", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: formData.email,
+          source: "demo-request",
+          metadata: {
+            firstName: formData.firstName,
+            lastName: formData.lastName,
+            numberOfCustomers: formData.numberOfCustomers,
+            message: formData.message,
+          },
+        }),
+      })
+
+      if (response.ok) {
+        setSubmitSuccess(true)
+        setFormData({
+          firstName: "",
+          lastName: "",
+          email: "",
+          numberOfCustomers: "",
+          message: "",
+        })
+      }
+    } catch (error) {
+      console.error("Error submitting form:", error)
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    })
   }
 
   const renderStepContent = () => {
@@ -603,7 +663,7 @@ export default function DemoPage() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="w-full"
+                        className="w-full bg-transparent"
                         onClick={() => {
                           setCustomQuestions([...customQuestions, "New custom question"])
                         }}
@@ -975,7 +1035,7 @@ export default function DemoPage() {
                   <Mail className="w-4 h-4 mr-2" />
                   Email All Leads
                 </Button>
-                <Button variant="outline" className="flex-1">
+                <Button variant="outline" className="flex-1 bg-transparent">
                   <BarChart3 className="w-4 h-4 mr-2" />
                   View Full Report
                 </Button>
@@ -1004,7 +1064,10 @@ export default function DemoPage() {
             if (fallback) fallback.style.display = "block"
           }}
         >
-          <source src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/3188988-hd_1920_1080_25fps-vdv0CsC2Ikcc3AdkzD3AZTjWohTvts.mp4" type="video/mp4" />
+          <source
+            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/3188988-hd_1920_1080_25fps-vdv0CsC2Ikcc3AdkzD3AZTjWohTvts.mp4"
+            type="video/mp4"
+          />
         </video>
         <div className="w-full h-full bg-gradient-to-br from-blue-50 to-indigo-50" style={{ display: "none" }}></div>
         <div className="absolute inset-0 bg-white/20"></div>
@@ -1070,7 +1133,266 @@ export default function DemoPage() {
             </div>
 
             <div className="min-h-[500px] flex items-center justify-center mb-8">
-              <div className="w-full max-w-4xl">{renderStepContent()}</div>
+              {currentStep === 5 ? ( // Render the consultation form when currentStep is 5
+                <div className="min-h-screen bg-gradient-to-br from-blue-900 via-blue-800 to-purple-900 w-full">
+                  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                    {/* Header */}
+                    <div className="text-center mb-16">
+                      <p className="text-blue-200 text-sm font-semibold mb-4 uppercase tracking-wide">
+                        Book a 30 Minute Consultation
+                      </p>
+                      <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
+                        Get Your <span className="text-blue-300">Highly Personalised Demo</span> Configured to Help You
+                        Achieve Your Commercial Goals
+                      </h1>
+                      <p className="text-xl text-blue-100 max-w-3xl mx-auto">
+                        Set up a call with one of our team members to discuss your requirements, request a customised
+                        platform preview and get a plan tailored to your business needs.
+                      </p>
+                    </div>
+
+                    {/* Two Column Layout */}
+                    <div className="grid lg:grid-cols-2 gap-12 items-start">
+                      {/* Left Column - What to Expect */}
+                      <Card className="bg-white">
+                        <CardContent className="p-8">
+                          <h2 className="text-2xl font-bold text-gray-900 mb-6">What to Expect on the Demo:</h2>
+
+                          <div className="space-y-6">
+                            {/* Step 1 */}
+                            <div className="flex items-start space-x-4">
+                              <div className="flex-shrink-0">
+                                <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">
+                                  ?
+                                </div>
+                              </div>
+                              <div>
+                                <h3 className="font-bold text-gray-900 mb-2">Discovery & Problem Diagnosis</h3>
+                                <p className="text-gray-600">
+                                  Our loyalty experts will guide you through discovery to build a picture of the current
+                                  problems you are facing and the impact this has on your organisation.
+                                </p>
+                              </div>
+                            </div>
+
+                            {/* Step 2 */}
+                            <div className="flex items-start space-x-4">
+                              <div className="flex-shrink-0">
+                                <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">
+                                  ⚙
+                                </div>
+                              </div>
+                              <div>
+                                <h3 className="font-bold text-gray-900 mb-2">Solution Focused Personalised Demo</h3>
+                                <p className="text-gray-600">
+                                  Based on the information you give us, we'll customise the platform to show exactly how
+                                  we can address the issues you are facing.
+                                </p>
+                              </div>
+                            </div>
+
+                            {/* Step 3 */}
+                            <div className="flex items-start space-x-4">
+                              <div className="flex-shrink-0">
+                                <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">
+                                  ✓
+                                </div>
+                              </div>
+                              <div>
+                                <h3 className="font-bold text-gray-900 mb-2">See the Benefits First-hand</h3>
+                                <p className="text-gray-600">
+                                  Let us demonstrate the vast amount of benefits that come from licensing the Reward
+                                  Labs platform for your business.
+                                </p>
+                              </div>
+                            </div>
+
+                            {/* Step 4 */}
+                            <div className="flex items-start space-x-4">
+                              <div className="flex-shrink-0">
+                                <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">
+                                  📊
+                                </div>
+                              </div>
+                              <div>
+                                <h3 className="font-bold text-gray-900 mb-2">Get a Business Case</h3>
+                                <p className="text-gray-600">
+                                  We'll build you a business case from your data set that will help you determine the
+                                  ROI that a programme could provide.
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* Right Column - Contact Form */}
+                      <Card className="bg-white">
+                        <CardContent className="p-8">
+                          <h2 className="text-2xl font-bold text-gray-900 mb-6">Book Your Discovery Call</h2>
+
+                          {submitSuccess ? (
+                            <div className="text-center py-12">
+                              <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
+                              <h3 className="text-2xl font-bold text-gray-900 mb-2">Thank You!</h3>
+                              <p className="text-gray-600">
+                                We've received your request and will be in touch shortly to schedule your demo.
+                              </p>
+                            </div>
+                          ) : (
+                            <form onSubmit={handleSubmit} className="space-y-6">
+                              {/* First Name */}
+                              <div>
+                                <label htmlFor="firstName" className="block text-sm font-semibold text-gray-700 mb-2">
+                                  First name*
+                                </label>
+                                <Input
+                                  id="firstName"
+                                  name="firstName"
+                                  type="text"
+                                  required
+                                  value={formData.firstName}
+                                  onChange={handleChange}
+                                  className="w-full"
+                                />
+                              </div>
+
+                              {/* Last Name */}
+                              <div>
+                                <label htmlFor="lastName" className="block text-sm font-semibold text-gray-700 mb-2">
+                                  Last name*
+                                </label>
+                                <Input
+                                  id="lastName"
+                                  name="lastName"
+                                  type="text"
+                                  required
+                                  value={formData.lastName}
+                                  onChange={handleChange}
+                                  className="w-full"
+                                />
+                              </div>
+
+                              {/* Business Email */}
+                              <div>
+                                <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
+                                  Business Email*
+                                </label>
+                                <Input
+                                  id="email"
+                                  name="email"
+                                  type="email"
+                                  required
+                                  value={formData.email}
+                                  onChange={handleChange}
+                                  className="w-full"
+                                />
+                              </div>
+
+                              {/* Number of Customers */}
+                              <div>
+                                <label
+                                  htmlFor="numberOfCustomers"
+                                  className="block text-sm font-semibold text-gray-700 mb-2"
+                                >
+                                  Number of Customers*
+                                </label>
+                                <Input
+                                  id="numberOfCustomers"
+                                  name="numberOfCustomers"
+                                  type="text"
+                                  required
+                                  value={formData.numberOfCustomers}
+                                  onChange={handleChange}
+                                  className="w-full"
+                                />
+                              </div>
+
+                              {/* Message */}
+                              <div>
+                                <label htmlFor="message" className="block text-sm font-semibold text-gray-700 mb-2">
+                                  Message
+                                </label>
+                                <Textarea
+                                  id="message"
+                                  name="message"
+                                  rows={4}
+                                  value={formData.message}
+                                  onChange={handleChange}
+                                  className="w-full"
+                                />
+                              </div>
+
+                              {/* Privacy Notice */}
+                              <p className="text-xs text-gray-500">
+                                Reward Labs needs the contact information you provide to us to contact you about our
+                                products and services. You may unsubscribe from these communications at any time. For
+                                information on how to unsubscribe, as well as our privacy practices and commitment to
+                                protecting your privacy, please review our Privacy Policy.
+                              </p>
+
+                              {/* Submit Button */}
+                              <Button
+                                type="submit"
+                                disabled={isSubmitting}
+                                className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 text-lg font-semibold"
+                              >
+                                {isSubmitting ? "Submitting..." : "Submit"}
+                              </Button>
+                            </form>
+                          )}
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    {/* Trust Section */}
+                    <div className="mt-20 text-center">
+                      <p className="text-blue-200 text-lg mb-8">
+                        Trusted by top brands to get more customers & increase retention.
+                      </p>
+                      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-8 items-center opacity-60">
+                        <img
+                          src="/images/logo-financial-cloud.png"
+                          alt="Financial Cloud"
+                          className="mx-auto h-8 object-contain filter brightness-0 invert"
+                        />
+                        <img
+                          src="/images/logo-carpbook-new.png"
+                          alt="Carpbook"
+                          className="mx-auto h-8 object-contain filter brightness-0 invert"
+                        />
+                        <img
+                          src="/images/logo-wilson-house.png"
+                          alt="Wilson House"
+                          className="mx-auto h-8 object-contain filter brightness-0 invert"
+                        />
+                        <img
+                          src="/images/logo-forever-thirsty.png"
+                          alt="Forever Thirsty"
+                          className="mx-auto h-8 object-contain filter brightness-0 invert"
+                        />
+                        <img
+                          src="/images/logo-tandem.png"
+                          alt="Tandem"
+                          className="mx-auto h-8 object-contain filter brightness-0 invert"
+                        />
+                        <img
+                          src="/images/logo-red-circle.png"
+                          alt="Red Circle"
+                          className="mx-auto h-8 object-contain filter brightness-0 invert"
+                        />
+                        <img
+                          src="/images/logo-clear-water.png"
+                          alt="Clear Water"
+                          className="mx-auto h-8 object-contain filter brightness-0 invert"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="w-full max-w-4xl">{renderStepContent()}</div>
+              )}
             </div>
 
             <div className="flex justify-between items-center">
@@ -1078,7 +1400,7 @@ export default function DemoPage() {
                 onClick={prevStep}
                 disabled={currentStep === 0}
                 variant="outline"
-                className="flex items-center space-x-2"
+                className="flex items-center space-x-2 bg-transparent"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Previous</span>
